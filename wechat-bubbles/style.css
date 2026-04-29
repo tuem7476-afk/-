@@ -1,0 +1,198 @@
+/* ══════════════════════════════════════════
+   微信气泡渲染 — SillyTavern 扩展样式
+   日间：浅紫  /  夜间：深紫灰
+   ══════════════════════════════════════════ */
+
+/* ── 变量：日间主题 ── */
+:root {
+  --wx-bg:            #f2eff8;
+  --wx-bg2:           #e8e3f2;
+  --wx-header-bg:     #ede8f5;
+  --wx-header-text:   #7c6fa0;
+  --wx-border:        rgba(130, 100, 180, 0.12);
+  --wx-bubble-left:   #ffffff;
+  --wx-bubble-right:  #c4b0e8;
+  --wx-text-left:     #2d2440;
+  --wx-text-right:    #1a1030;
+  --wx-sender:        #9b88c0;
+  --wx-avatar-left:   #d4c5f0;
+  --wx-avatar-text-l: #6b558a;
+  --wx-avatar-right:  #a98fd4;
+  --wx-avatar-text-r: #ffffff;
+  --wx-sys:           #b0a0cc;
+  --wx-shadow:        0 1px 4px rgba(100, 70, 160, 0.10);
+  --wx-radius:        18px;
+  --wx-accent:        #b09ad8;
+  --wx-dot:           #c4b0e8;
+}
+
+/* ── 变量：夜间主题 ── */
+[data-wx-theme="dark"] {
+  --wx-bg:            #1a1726;
+  --wx-bg2:           #221f30;
+  --wx-header-bg:     #1e1b2e;
+  --wx-header-text:   #8878b0;
+  --wx-border:        rgba(140, 110, 200, 0.15);
+  --wx-bubble-left:   #2a263d;
+  --wx-bubble-right:  #4a3d6e;
+  --wx-text-left:     #e0d8f0;
+  --wx-text-right:    #f0eaff;
+  --wx-sender:        #7060a0;
+  --wx-avatar-left:   #332e4a;
+  --wx-avatar-text-l: #9880c8;
+  --wx-avatar-right:  #5a4880;
+  --wx-avatar-text-r: #e8e0ff;
+  --wx-sys:           #5a5070;
+  --wx-shadow:        0 1px 6px rgba(0, 0, 0, 0.35);
+  --wx-accent:        #6a5898;
+  --wx-dot:           #4a3d6e;
+}
+
+/* ── 外层容器 ── */
+.wx-chat-wrap {
+  display: inline-block;
+  width: 100%;
+  max-width: 360px;
+  background: var(--wx-bg);
+  border-radius: 14px;
+  border: 1px solid var(--wx-border);
+  overflow: hidden;
+  margin: 10px 0;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  box-shadow: var(--wx-shadow);
+  vertical-align: top;
+}
+
+/* ── 顶部装饰栏 ── */
+.wx-chat-header {
+  background: var(--wx-header-bg);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--wx-border);
+}
+.wx-dots {
+  display: flex;
+  gap: 5px;
+}
+.wx-dots i {
+  display: block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--wx-dot);
+  opacity: 0.7;
+}
+.wx-dots i:nth-child(1) { opacity: 0.4; }
+.wx-dots i:nth-child(2) { opacity: 0.6; }
+
+/* ── 聊天区 ── */
+.wx-chat-body {
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--wx-bg);
+}
+
+/* ── 系统消息（时间/状态等） ── */
+.wx-sys-msg {
+  text-align: center;
+  font-size: 11px;
+  color: var(--wx-sys);
+  padding: 2px 0;
+  user-select: none;
+}
+
+/* ── 消息行 ── */
+.wx-msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  animation: wxFadeUp 0.2s ease both;
+}
+.wx-right { flex-direction: row-reverse; }
+
+@keyframes wxFadeUp {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 头像 ── */
+.wx-avatar {
+  width: 34px; height: 34px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  flex-shrink: 0;
+  user-select: none;
+}
+.wx-avatar-left {
+  background: var(--wx-avatar-left);
+  color: var(--wx-avatar-text-l);
+}
+.wx-avatar-right {
+  background: var(--wx-avatar-right);
+  color: var(--wx-avatar-text-r);
+}
+
+/* ── 气泡组 ── */
+.wx-bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: calc(100% - 90px);
+}
+.wx-right .wx-bubble-wrap { align-items: flex-end; }
+
+/* ── 发送者名 ── */
+.wx-sender {
+  font-size: 11px;
+  color: var(--wx-sender);
+  padding: 0 4px;
+}
+.wx-right .wx-sender { text-align: right; }
+
+/* ── 气泡本体 ── */
+.wx-bubble {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: var(--wx-radius);
+  font-size: 13.5px;
+  line-height: 1.55;
+  word-break: break-word;
+  position: relative;
+  box-shadow: var(--wx-shadow);
+  transition: opacity 0.15s;
+}
+.wx-bubble:hover { opacity: 0.88; cursor: default; }
+
+/* 左侧气泡（对方） */
+.wx-bubble-left {
+  background: var(--wx-bubble-left);
+  color: var(--wx-text-left);
+  border-top-left-radius: 4px;
+}
+.wx-bubble-left::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: -5px;
+  border: 5px solid transparent;
+  border-right-color: var(--wx-bubble-left);
+  border-left: none;
+}
+
+/* 右侧气泡（己方） */
+.wx-bubble-right {
+  background: var(--wx-bubble-right);
+  color: var(--wx-text-right);
+  border-top-right-radius: 4px;
+}
+.wx-bubble-right::after {
+  content: '';
+  position: absolute;
+  top: 10px; right: -5px;
+  border: 5px solid transparent;
+  border-left-color: var(--wx-bubble-right);
+  border-right: none;
+}

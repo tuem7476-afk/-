@@ -1,0 +1,11 @@
+{
+  "display_name": "微信气泡渲染",
+  "name": "wechat-bubbles",
+  "version": "1.0.0",
+  "description": "把回复里的【微信界面】块渲染成聊天气泡",
+  "js": "index.js",
+  "css": "style.css",
+  "author": "you",
+  "homePage": "",
+  "auto_update": false
+}
